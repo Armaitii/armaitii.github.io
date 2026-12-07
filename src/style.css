@@ -417,11 +417,8 @@ html[data-theme='dark'] .skill-card[data-tone='amber'] { --skill-color: #eec383;
 
 /* ---------- more about me ---------- */
 .more-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
-  gap: 30px;
-  align-items: center;
-  padding: 36px 38px;
+  --more-color: #0e7490;
+  padding: 36px 40px;
   border: 1px solid var(--line);
   border-radius: 22px;
   background:
@@ -434,6 +431,7 @@ html[data-theme='dark'] .skill-card[data-tone='amber'] { --skill-color: #eec383;
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 html[data-theme='dark'] .more-card {
+  --more-color: #5bd9d1;
   background:
     radial-gradient(ellipse at 0% 100%, color-mix(in srgb, #5bd9d1 9%, transparent), transparent 60%),
     radial-gradient(ellipse at 100% 0%, color-mix(in srgb, #c4a1ff 9%, transparent), transparent 60%),
@@ -443,100 +441,66 @@ html[data-theme='dark'] .more-card {
   border-color: var(--accent-soft);
   box-shadow: var(--card-shadow-hover);
 }
-.more-card-single { grid-template-columns: 1fr; }
 
 .more-prose { min-width: 0; }
-.more-accent {
-  display: block;
-  width: 40px;
-  height: 2px;
-  border-radius: 999px;
-  margin-bottom: 18px;
-  background: linear-gradient(90deg, var(--accent), transparent);
-}
-.more-prose p {
-  color: var(--ink-dim);
-  font-size: clamp(15px, 1.55vw, 17px);
-  line-height: 1.8;
-  margin: 0;
-  max-width: 58ch;
-}
-.more-prose p + p { margin-top: 16px; }
-
-.more-meta {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding-left: 30px;
-  border-left: 1px solid var(--line-soft);
-}
-.more-group { --skill-color: #0e7490; min-width: 0; }
-.more-group[data-tone='violet'] { --skill-color: #7c3aed; }
-html[data-theme='dark'] .more-group[data-tone='teal'] { --skill-color: #5bd9d1; }
-html[data-theme='dark'] .more-group[data-tone='violet'] { --skill-color: #c4a1ff; }
-.more-group + .more-group {
-  padding-top: 20px;
-  border-top: 1px dashed var(--line-soft);
-}
-.more-label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 12px;
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-}
 .more-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 9px;
-  color: var(--skill-color);
-  background: color-mix(in srgb, var(--skill-color) 10%, transparent);
-  border: 1px solid color-mix(in srgb, var(--skill-color) 20%, transparent);
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  color: var(--more-color);
+  background: color-mix(in srgb, var(--more-color) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--more-color) 20%, transparent);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
-.more-list {
+.more-icon:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--more-color) 48%, transparent);
+  background: color-mix(in srgb, var(--more-color) 16%, transparent);
+}
+.more-icon-lead {
+  display: flex;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+}
+.more-accent {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  margin: 12px 0 22px;
+  background: linear-gradient(
+    90deg,
+    var(--more-color) 0%,
+    color-mix(in srgb, var(--more-color) 24%, transparent) 22%,
+    transparent 68%
+  );
+}
+.more-prose p {
+  color: var(--ink-dim);
+  font-size: clamp(15.5px, 1.6vw, 17.5px);
+  line-height: 1.8;
+  margin: 0;
+  max-width: 72ch;
+  text-wrap: pretty;
+}
+.more-prose p + p { margin-top: 16px; }
+.more-icons-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
+  align-items: center;
+  gap: 10px;
+  margin: 22px 0;
 }
-.more-lang-rows {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.more-sub {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-.more-sublabel {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-}
-.more-pill-solid {
-  border-color: color-mix(in srgb, var(--skill-color) 28%, var(--line-soft));
-  color: var(--ink);
-}
-.more-pill-learning::before {
-  width: 6px;
-  height: 6px;
-  background: transparent;
-  border: 1.5px solid var(--skill-color);
-  opacity: 0.85;
+.more-rule {
+  height: 1px;
+  flex: 1;
+  min-width: 24px;
+  margin-left: 6px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--more-color) 28%, transparent), transparent 72%);
 }
 
 /* ---------- contact / footer ---------- */
@@ -641,8 +605,7 @@ body.static footer { margin-top: 8vh; }
 /* ---------- responsive ---------- */
 @media (max-width: 860px) {
   .grid-about { grid-template-columns: 1fr; }
-  .more-card { grid-template-columns: 1fr; gap: 24px; padding: 28px; }
-  .more-meta { border-left: 0; padding-left: 0; border-top: 1px solid var(--line-soft); padding-top: 24px; }
+  .more-card { padding: 28px; }
   .nav nav a:not(.nav-about):not(.nav-resume) { display: none; }
   .section { padding-top: 80px; }
 }
@@ -657,14 +620,17 @@ body.static footer { margin-top: 8vh; }
   .grid-projects { grid-template-columns: 1fr; }
   #skill-groups { grid-template-columns: 1fr; gap: 16px; }
   .skill-card { padding: 23px; }
-  .more-card { padding: 23px; gap: 22px; }
-  .more-meta { padding-top: 22px; }
+  .more-card { padding: 23px; }
+  .more-icons-row { gap: 8px; margin: 18px 0; }
+  .more-icon { width: 34px; height: 34px; border-radius: 10px; }
+  .more-icon-lead { width: 36px; height: 36px; border-radius: 11px; }
+  .more-rule { display: none; }
   .skill-icon { width: 46px; height: 46px; border-radius: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero { animation: none; }
-  .skill-card, .more-card { transition: none; }
-  .skill-card:hover { transform: none; }
+  .skill-card, .more-card, .more-icon { transition: none; }
+  .skill-card:hover, .more-icon:hover { transform: none; }
   .scrollcue, #stats, #hint { display: none; }
 }

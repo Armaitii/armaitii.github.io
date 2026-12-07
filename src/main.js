@@ -106,10 +106,41 @@ function applySkills() {
   }).join('');
 }
 
-const MORE_ICONS = {
-  hobbies: '<path d="M17 8h1.5a3.5 3.5 0 0 1 0 7H17"/><path d="M4 8h13v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z"/><path d="M8.5 2.8c.8.8-.8 1.6 0 2.4M12.5 2.8c.8.8-.8 1.6 0 2.4"/>',
-  languages: '<circle cx="12" cy="12" r="9"/><path d="M3.35 9.5h17.3M3.35 14.5h17.3"/><ellipse cx="12" cy="12" rx="4" ry="9"/>',
-};
+const COFFEE_ICON =
+  '<path d="M17 8h1.5a3.5 3.5 0 0 1 0 7H17"/><path d="M4 8h13v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z"/><path d="M8.5 2.8c.8.8-.8 1.6 0 2.4M12.5 2.8c.8.8-.8 1.6 0 2.4"/>';
+
+// Decorative hobby icons shown right before the languages paragraph.
+const HOBBY_ICONS = [
+  {
+    label: 'Martial arts',
+    drawing:
+      '<path d="M8 4 3 8.5 5.5 12l2-1.8V20h9v-9.8l2 1.8L21 8.5 16 4"/><path d="M16 4 9.5 13.5M8 4l4.2 5.5M7.5 13.5h9M11.4 13.5 9.6 17.8M12.6 13.5l1.8 4.3"/><circle cx="12" cy="13.5" r="1.35" fill="currentColor" stroke="none"/>',
+  },
+  {
+    label: 'Swimming',
+    drawing:
+      '<circle cx="17" cy="8" r="2"/><path d="M4.5 12.8 9.8 7.5l3.7 3.7"/><path d="M2.5 15.6c1.58-1.5 3.17-1.5 4.75 0s3.17 1.5 4.75 0 3.17-1.5 4.75 0 3.17 1.5 4.75 0"/><path d="M2.5 19.4c1.58-1.5 3.17-1.5 4.75 0s3.17 1.5 4.75 0 3.17-1.5 4.75 0 3.17 1.5 4.75 0"/>',
+  },
+  {
+    label: 'Reading',
+    drawing:
+      '<path d="M3 5.5h5.5A3.5 3.5 0 0 1 12 9v10.5A2.5 2.5 0 0 0 9.5 17H3V5.5Z"/><path d="M21 5.5h-5.5A3.5 3.5 0 0 0 12 9v10.5a2.5 2.5 0 0 1 2.5-2.5H21V5.5Z"/>',
+  },
+  {
+    label: 'Piano',
+    drawing:
+      '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.5 19v-6.2M12 19v-6.2M16.5 19v-6.2"/><rect x="6.4" y="5" width="2.2" height="7.8" rx="0.6" fill="currentColor" stroke="none"/><rect x="10.9" y="5" width="2.2" height="7.8" rx="0.6" fill="currentColor" stroke="none"/><rect x="15.4" y="5" width="2.2" height="7.8" rx="0.6" fill="currentColor" stroke="none"/>',
+  },
+  {
+    label: 'Art',
+    drawing:
+      '<path d="M12 3a9 9 0 0 0 0 18c2 0 2.8-2.2 1.7-3.7-.88-1.2-.5-3.3 1.5-3.3H17a4 4 0 0 0 4-4c0-3.9-4-7-9-7Z"/><circle cx="7.5" cy="10.5" r="1" fill="currentColor" stroke="none"/><circle cx="10.5" cy="7.2" r="1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="17.2" cy="10.5" r="1" fill="currentColor" stroke="none"/><circle cx="8.2" cy="15" r="1" fill="currentColor" stroke="none"/>',
+  },
+];
+
+function moreIconSVG(drawing, size) {
+  return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${drawing}</svg>`;
+}
 
 function applyMoreAbout() {
   const M = MORE_ABOUT;
@@ -120,51 +151,23 @@ function applyMoreAbout() {
   if (M.title) $('#more-about-title').textContent = M.title;
 
   const paragraphs = (M.paragraphs ?? []).filter(Boolean);
-  const hobbies = (M.hobbies ?? []).filter(Boolean);
-  const spoken = (M.languages?.spoken ?? []).filter(Boolean);
-  const learning = (M.languages?.learning ?? []).filter(Boolean);
-
-  const groups = [];
-  if (hobbies.length) {
-    groups.push(`
-      <div class="more-group" data-tone="teal">
-        <h3 class="more-label">
-          <span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${MORE_ICONS.hobbies}</svg></span>
-          Free time
-        </h3>
-        <ul class="more-list">${hobbies.map((item) => `<li class="skill-pill">${esc(item)}</li>`).join('')}</ul>
-      </div>`);
-  }
-
-  if (spoken.length || learning.length) {
-    const langParts = [];
-    if (spoken.length) {
-      langParts.push(`<ul class="more-list" aria-label="Languages spoken">${spoken.map((lang) => `<li class="skill-pill more-pill-solid">${esc(lang)}</li>`).join('')}</ul>`);
-    }
-    if (learning.length) {
-      langParts.push(`
-        <div class="more-sub">
-          <span class="more-sublabel">learning</span>
-          <ul class="more-list" aria-label="Languages currently learning">${learning.map((lang) => `<li class="skill-pill more-pill-learning">${esc(lang)}</li>`).join('')}</ul>
-        </div>`);
-    }
-    groups.push(`
-      <div class="more-group" data-tone="violet">
-        <h3 class="more-label">
-          <span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${MORE_ICONS.languages}</svg></span>
-          Languages
-        </h3>
-        <div class="more-lang-rows">${langParts.join('')}</div>
-      </div>`);
-  }
+  const firstParagraph = paragraphs[0] ? `<p>${esc(paragraphs[0])}</p>` : '';
+  const restParagraphs = paragraphs.slice(1).map((p) => `<p>${esc(p)}</p>`).join('');
+  const iconsRow = `
+    <div class="more-icons-row" aria-hidden="true">
+      ${HOBBY_ICONS.map((icon) => `<span class="more-icon" title="${esc(icon.label)}">${moreIconSVG(icon.drawing, 18)}</span>`).join('')}
+      <span class="more-rule"></span>
+    </div>`;
 
   body.innerHTML = `
-    <div class="more-card${groups.length ? '' : ' more-card-single'}">
+    <div class="more-card">
       <div class="more-prose">
+        <span class="more-icon more-icon-lead" title="Coffee" aria-hidden="true">${moreIconSVG(COFFEE_ICON, 19)}</span>
         <span class="more-accent" aria-hidden="true"></span>
-        ${paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}
+        ${firstParagraph}
+        ${iconsRow}
+        ${restParagraphs}
       </div>
-      ${groups.length ? `<div class="more-meta">${groups.join('')}</div>` : ''}
     </div>`;
 }
 
