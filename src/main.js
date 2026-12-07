@@ -1,5 +1,5 @@
 import './style.css';
-import { PROFILE, PROJECTS, SKILLS } from './content.js';
+import { MORE_ABOUT, PROFILE, PROJECTS, SKILLS } from './content.js';
 import { currentTheme, wireThemeToggle } from './theme.js';
 
 /**
@@ -23,15 +23,14 @@ function applyProfile() {
   $('#nav-name').textContent = P.shortName;
   $('#avatar').textContent = P.initials;
   $('#about-name').textContent = P.name.split(' ')[0];
-  $('#about-p1').textContent = P.about[0] ?? '';
-  $('#about-p2').textContent = P.about[1] ?? '';
+  $('#about-body').innerHTML = (P.about ?? []).filter(Boolean).map((p) => `<p>${esc(p)}</p>`).join('');
   const facts = P.facts ?? (P.location ? [`📍 ${P.location}`] : []);
   $('#facts').innerHTML = facts.map((f) => `<li>${esc(f)}</li>`).join('');
   $('#interests').innerHTML = (P.interests ?? []).map((i) => `<span class="chip">${esc(i)}</span>`).join('');
   $('#mail-btn').href = `mailto:${P.email}`;
   $('#mail-btn').textContent = P.email;
   const firstSentence = P.about[0]?.split('.')[0];
-  $('#hero-lede').textContent = firstSentence ? firstSentence + '.' : '';
+  $('#hero-lede').textContent = P.lede ?? (firstSentence ? firstSentence + '.' : '');
   $('#hero-role').textContent = P.role;
   $('#year').textContent = new Date().getFullYear();
 
@@ -106,6 +105,71 @@ function applySkills() {
   }).join('');
 }
 
+const COFFEE_ICON =
+  '<path d="M17 8h1.5a3.5 3.5 0 0 1 0 7H17"/><path d="M4 8h13v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z"/><path d="M8.5 2.8c.8.8-.8 1.6 0 2.4M12.5 2.8c.8.8-.8 1.6 0 2.4"/>';
+
+// Decorative hobby icons shown right before the languages paragraph.
+const HOBBY_ICONS = [
+  {
+    label: 'Martial arts',
+    drawing:
+      '<path d="M8 4 3 8.5 5.5 12l2-1.8V20h9v-9.8l2 1.8L21 8.5 16 4"/><path d="M16 4 9.5 13.5M8 4l4.2 5.5M7.5 13.5h9M11.4 13.5 9.6 17.8M12.6 13.5l1.8 4.3"/><circle cx="12" cy="13.5" r="1.35" fill="currentColor" stroke="none"/>',
+  },
+  {
+    label: 'Swimming',
+    drawing:
+      '<circle cx="17" cy="8" r="2"/><path d="M4.5 12.8 9.8 7.5l3.7 3.7"/><path d="M2.5 15.6c1.58-1.5 3.17-1.5 4.75 0s3.17 1.5 4.75 0 3.17-1.5 4.75 0 3.17 1.5 4.75 0"/><path d="M2.5 19.4c1.58-1.5 3.17-1.5 4.75 0s3.17 1.5 4.75 0 3.17-1.5 4.75 0 3.17 1.5 4.75 0"/>',
+  },
+  {
+    label: 'Reading',
+    drawing:
+      '<path d="M3 5.5h5.5A3.5 3.5 0 0 1 12 9v10.5A2.5 2.5 0 0 0 9.5 17H3V5.5Z"/><path d="M21 5.5h-5.5A3.5 3.5 0 0 0 12 9v10.5a2.5 2.5 0 0 1 2.5-2.5H21V5.5Z"/>',
+  },
+  {
+    label: 'Piano',
+    drawing:
+      '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.5 19v-6.2M12 19v-6.2M16.5 19v-6.2"/><rect x="6.4" y="5" width="2.2" height="7.8" rx="0.6" fill="currentColor" stroke="none"/><rect x="10.9" y="5" width="2.2" height="7.8" rx="0.6" fill="currentColor" stroke="none"/><rect x="15.4" y="5" width="2.2" height="7.8" rx="0.6" fill="currentColor" stroke="none"/>',
+  },
+  {
+    label: 'Art',
+    drawing:
+      '<path d="M12 3a9 9 0 0 0 0 18c2 0 2.8-2.2 1.7-3.7-.88-1.2-.5-3.3 1.5-3.3H17a4 4 0 0 0 4-4c0-3.9-4-7-9-7Z"/><circle cx="7.5" cy="10.5" r="1" fill="currentColor" stroke="none"/><circle cx="10.5" cy="7.2" r="1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="17.2" cy="10.5" r="1" fill="currentColor" stroke="none"/><circle cx="8.2" cy="15" r="1" fill="currentColor" stroke="none"/>',
+  },
+];
+
+function moreIconSVG(drawing, size) {
+  return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${drawing}</svg>`;
+}
+
+function applyMoreAbout() {
+  const M = MORE_ABOUT;
+  const body = $('#more-about-body');
+  if (!M || !body) return;
+
+  if (M.kicker) $('#more-about-kicker').innerHTML = `<span>04</span> · ${esc(M.kicker)}`;
+  if (M.title) $('#more-about-title').textContent = M.title;
+
+  const paragraphs = (M.paragraphs ?? []).filter(Boolean);
+  const firstParagraph = paragraphs[0] ? `<p>${esc(paragraphs[0])}</p>` : '';
+  const restParagraphs = paragraphs.slice(1).map((p) => `<p>${esc(p)}</p>`).join('');
+  const iconsRow = `
+    <div class="more-icons-row" aria-hidden="true">
+      ${HOBBY_ICONS.map((icon) => `<span class="more-icon" title="${esc(icon.label)}">${moreIconSVG(icon.drawing, 18)}</span>`).join('')}
+      <span class="more-rule"></span>
+    </div>`;
+
+  body.innerHTML = `
+    <div class="more-card">
+      <div class="more-prose">
+        <span class="more-icon more-icon-lead" title="Coffee" aria-hidden="true">${moreIconSVG(COFFEE_ICON, 19)}</span>
+        <span class="more-accent" aria-hidden="true"></span>
+        ${firstParagraph}
+        ${iconsRow}
+        ${restParagraphs}
+      </div>
+    </div>`;
+}
+
 // --------------------------------------------------------------------------
 // 3 · Theme toggle (light default, dark available — both themed live)
 // --------------------------------------------------------------------------
@@ -137,6 +201,7 @@ function boot() {
   applyProfile();
   applyProjects();
   applySkills();
+  applyMoreAbout();
   wireThemeToggle((theme) => worldInstance?.applyTheme(theme));
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;

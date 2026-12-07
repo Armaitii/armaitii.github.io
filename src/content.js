@@ -3,18 +3,23 @@ export const PROFILE = {
   name: 'Armita Hoda',
   shortName: 'Can you make the ball fall? :]',
   initials: 'AR',
-  role: 'Biotechnology | Computational Biology | Epigenetics & Neurobiology',
+  role: 'Biotechnology | Computational Biology | Epigenetics',
   education: "Master's degree Department of Biotechnology · University of Tehran",
 
+  lede: 'Interested in understanding more about chromatin organization and gene regulation. Exploring through computational biology, epigenomics, and mechanistic modelling.',
+
   about: [
-"I'm particularly interested in chromatin architecture, epigenetics, genome engineering, and understanding mechanisms underlying neurodevelopmental and psychiatric disorders. For my next research step, I want to connect these mechanistic questions with experimental biological systems and explore how a deeper understanding of regulation could inform therapeutic strategies.",
+    'I have a background in biotechnology and computational biology, with a growing interest in the epigenetic mechanisms underlying disease.',
+    'My research interests center on how regulatory mechanisms shape cellular phenotypes and how understanding these processes can provide insights into disease mechanisms and potential therapeutic strategies.',
+    'My previous work has involved computational modelling of cell-free DNA fragmentation in relation to chromatin architecture, as well as statistical genomic analyses of neuropsychiatric traits. These experiences have shaped my interest in understanding biological systems not only through their observable outcomes, but also through the molecular processes that give rise to them.',
+    'I am particularly interested in research that combines functional epigenomics, statistical genetics, and experimental approaches such as genome engineering to investigate these mechanisms.',
   ],
 
   location: 'University Tehran, IR',
   email: 'armita.hoda@gmail.com',
   github: 'https://github.com/armaitii',
 
-  interests: ['chromatin regulation', 'neurodevelopmental disorders', 'epigenetics', 'RNA biology', 'therapeutics'],
+  interests: ['chromatin regulation', 'neurodevelopmental disorders', 'functional genomics', 'RNA biology', 'therapeutics'],
 
   // Download filename. The reader imports the PDF from src/assets/Armita_Hoda_CV.pdf.
   resume: 'Armita_Hoda_CV.pdf',
@@ -24,18 +29,17 @@ export const PROFILE = {
 // Optional badge: any label, e.g. "Thesis" or "Research". Omit to keep the featured default.
 export const PROJECTS = [
   {
-    title: 'Cell-free DNA fragmentation process simulation',
+    title: 'TRIMED: Epigenome-aware modelling of cfDNA fragmentation',
 
     desc:
-      'Thesis: Epigenome-aware modeling of cfDNA fragmentation using stochastic simulation, nucleosome organization, nuclease-specific cleavage preferences, and fragmentomics analysis.',
+      'Thesis: Epigenome-aware modeling of cell-free DNA fragmentation using stochastic simulation, nucleosome organization, nuclease-specific cleavage preferences, and fragmentomics analysis.',
 
     tags: [
       'cfDNA',
       'ATAC-seq',
       'MNase-seq',
       'Stochastic simulation',
-      'Optuna',
-      'ABC-SMC'
+      'Optuna'
     ],
 
     lang: 'Python',
@@ -46,10 +50,10 @@ export const PROJECTS = [
     featured: true,
   },
   {
-    title: 'GWAS Trait regulation analysis',
+    title: 'Cell-type-specific heritability enrichment',
 
     desc:
-      'Workflow for genetic associations between neuropsychiatric traits and cell-type-specific chromatin accessibility using GWAS summary statistics and stratified LD score regression.',
+      'Workflow for the analysis of cell-type-specific heritability enrichment for neuropsychiatric traits using GWAS summary statistics, single-nucleus ATAC-seq annotations, and stratified LD score regression.',
 
     tags: [
       'GWAS',
@@ -77,12 +81,12 @@ export const PROJECTS = [
     lang: 'TypeScript',
     langColor: '#37eeff',
     link: 'https://github.com/armaitii/Settle-up',
-    featured: false,
+    featured: true,
   },  
   {
     title: 'Non-alcoholic Fatty Liver disease prediction',
     desc:
-      'Machine learning project for disease prediction using transcriptomics data comparing multiple methods (SVM, Random Forest, Logistic regression, Neural Network).',
+      'Compared machine learning approaches for predicting NAFLD status from transcriptomic data, incorporating feature selection and model evaluation.',
 
     tags: [
       'RNA-seq',
@@ -96,9 +100,9 @@ export const PROJECTS = [
     featured: false,
   },  
   {
-    title: 'NGS analysis on Glioblastoma tumor and normal tissue',
+    title: 'Somatic variant analysis in glioblastoma',
     desc:
-      'Project for finding patient specific cancer-causing mutations and designing a personalized liquid-biopsy panel for monitoring',
+      'NGS analysis project for identifying and prioritizing candidate somatic variants and designing a personalized liquid-biopsy panel for monitoring',
 
     tags: [
       'Galaxy',
@@ -111,7 +115,7 @@ export const PROJECTS = [
     featured: false,
   },  
   {
-    title: 'Protein engineering on Asparaginase',
+    title: 'Computational protein engineering of asparaginase',
     desc:
       'Exploring rational protein engineering techniques for the objective of enhancing the thermostability of Asparaginase.',
 
@@ -173,12 +177,22 @@ export const SKILLS = [
   {
     group: 'Experimental methods',
     items: [
+      'Molecular Biology Laboratory',
+      'Mammalian Cell Culture',
       'Synchrotron Micro-CT',
       'Infrared Microspectroscopy',
-      'X-ray Absorption Spectroscopy',
-      'X-ray Fluorescence'
+      'X-ray Absorption Spectroscopy'
     ]
   },
 
 ];
 
+
+export const MORE_ABOUT = {
+  kicker: 'hobbies',
+  title: 'More about me',
+  paragraphs: [
+    'In my free time I enjoy martial arts, swimming, crafting with clay, and playing the piano, or just reading books while sipping coffee.',
+    'I also love learning languages. Besides English and French, I am learning Korean, Chinese, Japanese, Dutch, and German!',
+  ],
+};
