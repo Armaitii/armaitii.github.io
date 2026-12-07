@@ -3,18 +3,18 @@ export const PROFILE = {
   name: 'Armita Hoda',
   shortName: 'Can you make the ball fall? :]',
   initials: 'AR',
-  role: 'Biotechnology | Computational Biology | Epigenetics & Neurobiology',
+  role: 'Biotechnology | Computational Biology | Epigenetics',
   education: "Master's degree Department of Biotechnology · University of Tehran",
 
   about: [
-"I'm particularly interested in chromatin architecture, epigenetics, genome engineering, and understanding mechanisms underlying neurodevelopmental and psychiatric disorders. For my next research step, I want to connect these mechanistic questions with experimental biological systems and explore how a deeper understanding of regulation could inform therapeutic strategies.",
+"Interested in understanding how chromatin organization and gene regulation shape cellular identity, development, and disease. Exploring these questions through computational biology, epigenomics, and mechanistic modelling.",
   ],
 
   location: 'University Tehran, IR',
   email: 'armita.hoda@gmail.com',
   github: 'https://github.com/armaitii',
 
-  interests: ['chromatin regulation', 'neurodevelopmental disorders', 'epigenetics', 'RNA biology', 'therapeutics'],
+  interests: ['chromatin regulation', 'neurodevelopmental disorders', 'functional genomics', 'RNA biology', 'therapeutics'],
 
   // Download filename. The reader imports the PDF from src/assets/Armita_Hoda_CV.pdf.
   resume: 'Armita_Hoda_CV.pdf',
@@ -173,11 +173,11 @@ export const SKILLS = [
   {
     group: 'Experimental methods',
     items: [
+      'Molecular Biology Laboratory',
+      'Mammalian Cell Culture',
       'Synchrotron Micro-CT',
       'Infrared Microspectroscopy',
-      'X-ray Absorption Spectroscopy',
-      'Molecular Biology Laboratory',
-      'Mammalian Cell Culture'
+      'X-ray Absorption Spectroscopy'
     ]
   },
 
