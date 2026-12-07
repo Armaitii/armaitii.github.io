@@ -6,8 +6,13 @@ export const PROFILE = {
   role: 'Biotechnology | Computational Biology | Epigenetics',
   education: "Master's degree Department of Biotechnology · University of Tehran",
 
+  lede: 'Interested in understanding how chromatin organization and gene regulation shape cellular identity, development, and disease. Exploring these questions through computational biology, epigenomics, and mechanistic modelling.',
+
   about: [
-"Interested in understanding how chromatin organization and gene regulation shape cellular identity, development, and disease. Exploring these questions through computational biology, epigenomics, and mechanistic modelling.",
+    'I have a background in biotechnology and computational biology, with a growing interest in the epigenetic mechanisms underlying disease.',
+    'My research interests center on chromatin organization and gene regulation, particularly how regulatory mechanisms shape cellular phenotypes and how understanding these processes can provide insights into disease mechanisms and potential therapeutic strategies.',
+    'My previous work has involved computational modelling of cell-free DNA fragmentation in relation to chromatin architecture, as well as statistical genomic analyses of neuropsychiatric traits. These experiences have shaped my interest in understanding biological systems not only through their observable outcomes, but also through the molecular processes that give rise to them.',
+    'I am particularly interested in research that combines functional epigenomics, statistical genetics, and experimental approaches such as genome engineering to investigate these mechanisms.',
   ],
 
   location: 'University Tehran, IR',

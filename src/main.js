@@ -23,15 +23,14 @@ function applyProfile() {
   $('#nav-name').textContent = P.shortName;
   $('#avatar').textContent = P.initials;
   $('#about-name').textContent = P.name.split(' ')[0];
-  $('#about-p1').textContent = P.about[0] ?? '';
-  $('#about-p2').textContent = P.about[1] ?? '';
+  $('#about-body').innerHTML = (P.about ?? []).filter(Boolean).map((p) => `<p>${esc(p)}</p>`).join('');
   const facts = P.facts ?? (P.location ? [`📍 ${P.location}`] : []);
   $('#facts').innerHTML = facts.map((f) => `<li>${esc(f)}</li>`).join('');
   $('#interests').innerHTML = (P.interests ?? []).map((i) => `<span class="chip">${esc(i)}</span>`).join('');
   $('#mail-btn').href = `mailto:${P.email}`;
   $('#mail-btn').textContent = P.email;
   const firstSentence = P.about[0]?.split('.')[0];
-  $('#hero-lede').textContent = firstSentence ? firstSentence + '.' : '';
+  $('#hero-lede').textContent = P.lede ?? (firstSentence ? firstSentence + '.' : '');
   $('#hero-role').textContent = P.role;
   $('#year').textContent = new Date().getFullYear();
 
