@@ -182,3 +182,24 @@ export const SKILLS = [
 
 ];
 
+
+export const MORE_ABOUT = {
+  kicker: 'beyond the lab',
+  title: 'More about me',
+  paragraphs: [
+    'In my free time I do martial arts, go swimming, craft with clays, and play the piano, or just read books while sipping coffee.',
+    'I also love learning languages. Aside from English and French, I am learning Korean, Chinese, Japanese, Dutch, and German!',
+  ],
+  hobbies: [
+    'martial arts',
+    'swimming',
+    'clay crafts',
+    'piano',
+    'reading',
+    'coffee',
+  ],
+  languages: {
+    spoken: ['English', 'French'],
+    learning: ['Korean', 'Chinese', 'Japanese', 'Dutch', 'German'],
+  },
+};

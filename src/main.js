@@ -1,5 +1,5 @@
 import './style.css';
-import { PROFILE, PROJECTS, SKILLS } from './content.js';
+import { MORE_ABOUT, PROFILE, PROJECTS, SKILLS } from './content.js';
 import { currentTheme, wireThemeToggle } from './theme.js';
 
 /**
@@ -106,6 +106,68 @@ function applySkills() {
   }).join('');
 }
 
+const MORE_ICONS = {
+  hobbies: '<path d="M17 8h1.5a3.5 3.5 0 0 1 0 7H17"/><path d="M4 8h13v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z"/><path d="M8.5 2.8c.8.8-.8 1.6 0 2.4M12.5 2.8c.8.8-.8 1.6 0 2.4"/>',
+  languages: '<circle cx="12" cy="12" r="9"/><path d="M3.35 9.5h17.3M3.35 14.5h17.3"/><ellipse cx="12" cy="12" rx="4" ry="9"/>',
+};
+
+function applyMoreAbout() {
+  const M = MORE_ABOUT;
+  const body = $('#more-about-body');
+  if (!M || !body) return;
+
+  if (M.kicker) $('#more-about-kicker').innerHTML = `<span>04</span> · ${esc(M.kicker)}`;
+  if (M.title) $('#more-about-title').textContent = M.title;
+
+  const paragraphs = (M.paragraphs ?? []).filter(Boolean);
+  const hobbies = (M.hobbies ?? []).filter(Boolean);
+  const spoken = (M.languages?.spoken ?? []).filter(Boolean);
+  const learning = (M.languages?.learning ?? []).filter(Boolean);
+
+  const groups = [];
+  if (hobbies.length) {
+    groups.push(`
+      <div class="more-group" data-tone="teal">
+        <h3 class="more-label">
+          <span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${MORE_ICONS.hobbies}</svg></span>
+          Free time
+        </h3>
+        <ul class="more-list">${hobbies.map((item) => `<li class="skill-pill">${esc(item)}</li>`).join('')}</ul>
+      </div>`);
+  }
+
+  if (spoken.length || learning.length) {
+    const langParts = [];
+    if (spoken.length) {
+      langParts.push(`<ul class="more-list" aria-label="Languages spoken">${spoken.map((lang) => `<li class="skill-pill more-pill-solid">${esc(lang)}</li>`).join('')}</ul>`);
+    }
+    if (learning.length) {
+      langParts.push(`
+        <div class="more-sub">
+          <span class="more-sublabel">learning</span>
+          <ul class="more-list" aria-label="Languages currently learning">${learning.map((lang) => `<li class="skill-pill more-pill-learning">${esc(lang)}</li>`).join('')}</ul>
+        </div>`);
+    }
+    groups.push(`
+      <div class="more-group" data-tone="violet">
+        <h3 class="more-label">
+          <span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${MORE_ICONS.languages}</svg></span>
+          Languages
+        </h3>
+        <div class="more-lang-rows">${langParts.join('')}</div>
+      </div>`);
+  }
+
+  body.innerHTML = `
+    <div class="more-card${groups.length ? '' : ' more-card-single'}">
+      <div class="more-prose">
+        <span class="more-accent" aria-hidden="true"></span>
+        ${paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}
+      </div>
+      ${groups.length ? `<div class="more-meta">${groups.join('')}</div>` : ''}
+    </div>`;
+}
+
 // --------------------------------------------------------------------------
 // 3 · Theme toggle (light default, dark available — both themed live)
 // --------------------------------------------------------------------------
@@ -137,6 +199,7 @@ function boot() {
   applyProfile();
   applyProjects();
   applySkills();
+  applyMoreAbout();
   wireThemeToggle((theme) => worldInstance?.applyTheme(theme));
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
